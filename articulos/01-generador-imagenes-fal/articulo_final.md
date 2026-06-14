@@ -110,7 +110,7 @@ Lo que cambia cuando usas código es el control. Puedes generar 20 variaciones e
 
 El código de esta newsletter está en GitHub para que lo uses como punto de partida.
 
-[github.com/sinmanual/sin-manual](https://github.com/sinmanual/sin-manual) *(disponible en breve)*
+[github.com/halbares/sin-manual](https://github.com/halbares/sin-manual)
 
 Si probaste el script y tienes preguntas, o si algo no funcionó como esperabas, responde a este correo. Leo todo.
 
