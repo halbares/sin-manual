@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 *.pyc
 borrador.md
+articulos/**/articulo_final.md
