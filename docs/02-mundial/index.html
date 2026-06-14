@@ -16,444 +16,579 @@
     }
 
     header {
-      background: linear-gradient(135deg, #1a1a3e, #0d0d1a);
+      background: linear-gradient(135deg, #1a1a3e 0%, #0d0d1a 100%);
       border-bottom: 1px solid #2a2a5a;
-      padding: 24px 32px;
+      padding: 20px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .header-left h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #f0f0ff;
-    }
+    h1 { font-size: 1.5rem; font-weight: 700; }
+    h1 span { color: #e8b84b; }
 
-    .header-left p {
-      font-size: 0.8rem;
-      color: #888;
-      margin-top: 4px;
-    }
+    .meta { font-size: 0.72rem; color: #555; margin-top: 3px; }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-    }
+    .tabs { display: flex; gap: 8px; }
 
     .tab-btn {
-      padding: 8px 20px;
+      padding: 7px 18px;
       border-radius: 20px;
       border: 1px solid #3a3a6a;
       background: transparent;
       color: #aaa;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       transition: all 0.2s;
     }
+    .tab-btn.active  { background: #e8b84b; color: #0d0d1a; border-color: #e8b84b; font-weight: 700; }
+    .tab-btn:hover:not(.active) { border-color: #e8b84b; color: #e8b84b; }
 
-    .tab-btn.active {
-      background: #e8b84b;
-      color: #0d0d1a;
-      border-color: #e8b84b;
-      font-weight: 600;
-    }
-
-    .tab-btn:hover:not(.active) {
-      border-color: #e8b84b;
-      color: #e8b84b;
-    }
-
-    main {
-      padding: 28px 24px;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    /* ─── GRUPOS ─── */
-    #grupos-view {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .grupo-card {
-      background: #12122a;
-      border: 1px solid #2a2a4a;
-      border-radius: 12px;
-      padding: 16px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .grupo-card:hover {
-      border-color: #e8b84b44;
-      transform: translateY(-2px);
-    }
-
-    .grupo-titulo {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #e8b84b;
-      margin-bottom: 12px;
-    }
-
-    .equipo-fila {
+    /* ── FILTROS ── */
+    #filtros {
+      padding: 14px 32px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       align-items: center;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid #1e1e3a;
+      border-bottom: 1px solid #1a1a30;
+    }
+
+    #filtros label { font-size: 0.72rem; color: #555; margin-right: 4px; }
+
+    .filtro-btn {
+      padding: 4px 12px;
+      border-radius: 14px;
+      border: 1px solid #3a3a6a;
+      background: transparent;
+      color: #888;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.18s;
+    }
+    .filtro-btn.active { font-weight: 700; color: #0d0d1a; }
+    .filtro-btn:hover:not(.active) { color: #fff; border-color: #888; }
+
+    /* ── MAIN ── */
+    main { padding: 24px 32px; max-width: 1100px; margin: 0 auto; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Scatter */
+    #scatter-wrap {
       position: relative;
     }
 
-    .equipo-fila:last-child { border-bottom: none; }
+    .axis text { fill: #666; font-size: 11px; }
+    .axis path, .axis line { stroke: #2a2a5a; }
 
-    .equipo-fila.clasificado .equipo-nombre {
-      color: #f0f0ff;
+    .axis-label {
+      fill: #666;
+      font-size: 12px;
+      font-family: inherit;
     }
 
-    .equipo-fila.clasificado::before {
-      content: '';
-      position: absolute;
-      left: -16px;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: #e8b84b;
-      border-radius: 0 2px 2px 0;
+    .grid line { stroke: #1e1e38; stroke-dasharray: 3,3; }
+    .grid path { stroke: none; }
+
+    .quadrant-label {
+      fill: #333a5a;
+      font-size: 10px;
+      font-family: inherit;
+      pointer-events: none;
     }
 
-    .pos {
-      font-size: 0.7rem;
-      color: #555;
-      width: 14px;
-      text-align: center;
+    .team-circle {
+      cursor: pointer;
+      transition: stroke-width 0.15s;
+    }
+    .team-circle:hover { stroke-width: 3 !important; }
+
+    /* Legend */
+    #legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #12122a;
+      border-radius: 8px;
+      border: 1px solid #2a2a4a;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #aaa;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .legend-item:hover { background: #1e1e40; color: #fff; }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .bandera {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .equipo-nombre {
-      font-size: 0.82rem;
-      color: #ccc;
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .barra-wrap {
-      width: 60px;
-      height: 6px;
-      background: #1e1e3a;
-      border-radius: 3px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .barra {
-      height: 100%;
-      background: #e8b84b;
-      border-radius: 3px;
-      width: 0;
-      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .equipo-fila.clasificado .barra { background: #f0c060; }
-    .equipo-fila:not(.clasificado) .barra { background: #555; }
-
-    .pts {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f0f0ff;
-      width: 16px;
-      text-align: right;
-      flex-shrink: 0;
-    }
+    /* Goleadores */
+    #scorers-svg-wrap .axis text { fill: #777; }
+    .scorer-bar { cursor: pointer; }
+    .scorer-bar:hover { filter: brightness(1.3); }
 
     /* Tooltip */
     .tooltip {
       position: fixed;
-      background: #1e1e40;
+      background: #1a1a3a;
       border: 1px solid #3a3a7a;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.78rem;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.15s;
-      z-index: 100;
-      line-height: 1.7;
-      color: #ddd;
+      transition: opacity 0.12s;
+      z-index: 200;
+      line-height: 1.8;
+      color: #ccc;
+      max-width: 220px;
     }
-
-    .tooltip.visible { opacity: 1; }
-
-    .tooltip strong {
-      display: block;
-      font-size: 0.88rem;
-      color: #f0f0ff;
+    .tooltip.show { opacity: 1; }
+    .tooltip .tt-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
       margin-bottom: 4px;
     }
-
-    /* ─── GOLEADORES ─── */
-    #goleadores-view {
-      display: none;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    #goleadores-view h2 {
-      font-size: 1rem;
+    .tooltip .tt-grupo {
+      font-size: 0.7rem;
       color: #e8b84b;
-      margin-bottom: 20px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      margin-bottom: 6px;
     }
+    .tooltip .tt-stat { display: flex; justify-content: space-between; gap: 16px; }
+    .tooltip .tt-stat span:last-child { color: #fff; font-weight: 600; }
 
-    .scorer-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .scorer-info {
-      width: 180px;
-      flex-shrink: 0;
-      font-size: 0.82rem;
-    }
-
-    .scorer-nombre {
-      color: #f0f0ff;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .scorer-seleccion {
-      font-size: 0.72rem;
-      color: #777;
-      margin-top: 2px;
-    }
-
-    .scorer-barra-wrap {
-      flex: 1;
-      height: 8px;
-      background: #1e1e3a;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .scorer-barra {
-      height: 100%;
-      background: linear-gradient(90deg, #e8b84b, #f0d080);
-      border-radius: 4px;
-      width: 0;
-    }
-
-    .scorer-goles {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #e8b84b;
-      width: 32px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
-      padding: 32px;
-      font-size: 0.75rem;
-      color: #444;
+      padding: 28px 16px;
+      font-size: 0.72rem;
+      color: #333;
     }
-
-    footer a {
-      color: #e8b84b;
-      text-decoration: none;
-    }
-
-    /* Loading */
-    #loading {
-      text-align: center;
-      padding: 60px;
-      color: #555;
-    }
+    footer a { color: #e8b84b; text-decoration: none; }
 
     @media (max-width: 600px) {
-      header { padding: 16px; }
-      .header-left h1 { font-size: 1.2rem; }
-      main { padding: 16px 12px; }
-      #grupos-view { grid-template-columns: 1fr; }
+      header, main, #filtros { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-left">
-    <h1>⚽ Mundial 2026 en datos</h1>
-    <p id="updated-label">Cargando...</p>
+  <div>
+    <h1>⚽ Mundial 2026 <span>en datos</span></h1>
+    <div class="meta" id="updated-label">Cargando...</div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" id="tab-grupos" onclick="switchTab('grupos')">Grupos</button>
-    <button class="tab-btn" id="tab-goleadores" onclick="switchTab('goleadores')">Goleadores</button>
+    <button class="tab-btn active" onclick="switchTab('scatter')">Ataque vs Defensa</button>
+    <button class="tab-btn" onclick="switchTab('goleadores')">Goleadores</button>
   </div>
 </header>
 
+<div id="filtros">
+  <label>Filtrar grupo:</label>
+  <button class="filtro-btn active" data-g="todos" onclick="filtrar(this)">Todos</button>
+</div>
+
 <main>
-  <div id="loading">Cargando datos del Mundial...</div>
-  <div id="grupos-view"></div>
-  <div id="goleadores-view">
-    <h2>Top goleadores</h2>
-    <div id="scorers-list"></div>
+  <div id="view-scatter" class="view active">
+    <div id="scatter-wrap"></div>
+    <div id="legend"></div>
+  </div>
+  <div id="view-goleadores" class="view">
+    <div id="scorers-svg-wrap"></div>
   </div>
 </main>
 
 <div class="tooltip" id="tooltip"></div>
 
 <footer>
-  Datos de muestra · Actualiza ejecutando <code>fetch_data.py</code> ·
+  Datos de muestra · Actualiza con <code>fetch_data.py</code> ·
   <a href="https://sinmanual.substack.com" target="_blank">Sin Manual</a> ·
   <a href="https://github.com/halbares/sin-manual" target="_blank">GitHub</a>
 </footer>
 
 <script>
-const MAX_PTS = 9;
+/* ── COLORES POR GRUPO ── */
+const GROUP_COLORS = {
+  A:'#4e79a7', B:'#f28e2b', C:'#e15759', D:'#76b7b2',
+  E:'#59a14f', F:'#edc948', G:'#b07aa1', H:'#ff9da7',
+  I:'#9c755f', J:'#bab0ac', K:'#54a24b', L:'#4dc6e0'
+};
+
 const tooltip = document.getElementById('tooltip');
+let activeGroup = 'todos';
+let allTeams = [];
+let simulation;
 
-function switchTab(tab) {
-  document.getElementById('tab-grupos').classList.toggle('active', tab === 'grupos');
-  document.getElementById('tab-goleadores').classList.toggle('active', tab === 'goleadores');
-  document.getElementById('grupos-view').style.display = tab === 'grupos' ? 'grid' : 'none';
-  document.getElementById('goleadores-view').style.display = tab === 'goleadores' ? 'block' : 'none';
-}
-
-function showTooltip(event, equipo) {
+/* ── TOOLTIP ── */
+function showTip(event, d) {
+  const gd = d.gf - d.gc;
   tooltip.innerHTML = `
-    <strong>${equipo.bandera} ${equipo.nombre}</strong>
-    PJ ${equipo.j} &nbsp;|&nbsp; G ${equipo.g} &nbsp;|&nbsp; E ${equipo.e} &nbsp;|&nbsp; P ${equipo.p}<br>
-    GF ${equipo.gf} &nbsp;|&nbsp; GC ${equipo.gc} &nbsp;|&nbsp; DG ${equipo.gf - equipo.gc > 0 ? '+' : ''}${equipo.gf - equipo.gc}
+    <div class="tt-title">${d.bandera} ${d.nombre}</div>
+    <div class="tt-grupo">${d.grupoNombre}</div>
+    <div class="tt-stat"><span>Puntos</span><span>${d.pts}</span></div>
+    <div class="tt-stat"><span>Jugados</span><span>${d.j}</span></div>
+    <div class="tt-stat"><span>G / E / P</span><span>${d.g} / ${d.e} / ${d.p}</span></div>
+    <div class="tt-stat"><span>Goles a favor</span><span>${d.gf}</span></div>
+    <div class="tt-stat"><span>Goles en contra</span><span>${d.gc}</span></div>
+    <div class="tt-stat"><span>Diferencia</span><span>${gd >= 0 ? '+' : ''}${gd}</span></div>
   `;
-  tooltip.classList.add('visible');
-  moveTooltip(event);
+  tooltip.classList.add('show');
+  moveTip(event);
 }
 
-function moveTooltip(event) {
-  const x = event.clientX + 14;
-  const y = event.clientY - 10;
-  tooltip.style.left = Math.min(x, window.innerWidth - 220) + 'px';
-  tooltip.style.top = y + 'px';
+function moveTip(event) {
+  const x = Math.min(event.clientX + 16, window.innerWidth - 240);
+  const y = Math.min(event.clientY - 10, window.innerHeight - 200);
+  tooltip.style.left = x + 'px';
+  tooltip.style.top  = y + 'px';
 }
 
-function hideTooltip() {
-  tooltip.classList.remove('visible');
-}
+function hideTip() { tooltip.classList.remove('show'); }
 
-function renderGrupos(grupos) {
-  const container = d3.select('#grupos-view');
+/* ── SCATTER PLOT ── */
+function buildScatter(grupos) {
+  allTeams = grupos.flatMap(g =>
+    g.equipos.map(eq => ({ ...eq, grupo: g.id, grupoNombre: g.nombre }))
+  );
 
-  const cards = container.selectAll('.grupo-card')
-    .data(grupos)
-    .join('div')
-    .attr('class', 'grupo-card');
+  const margin = { top: 40, right: 40, bottom: 60, left: 60 };
+  const totalW  = Math.min(window.innerWidth - 64, 900);
+  const totalH  = Math.min(totalW * 0.6, 480);
+  const W = totalW  - margin.left - margin.right;
+  const H = totalH  - margin.top  - margin.bottom;
 
-  cards.append('div')
-    .attr('class', 'grupo-titulo')
-    .text(d => d.nombre);
+  const maxGF = d3.max(allTeams, d => d.gf) + 1;
+  const maxGC = d3.max(allTeams, d => d.gc) + 1;
 
-  const filas = cards.selectAll('.equipo-fila')
-    .data(d => d.equipos.map((eq, i) => ({ ...eq, pos: i + 1 })))
-    .join('div')
-    .attr('class', (d, i) => `equipo-fila${i < 2 ? ' clasificado' : ''}`)
-    .on('mousemove', (event, d) => { showTooltip(event, d); moveTooltip(event); })
-    .on('mouseleave', hideTooltip);
+  const xScale = d3.scaleLinear().domain([0, maxGF]).range([0, W]).nice();
+  const yScale = d3.scaleLinear().domain([0, maxGC]).range([H, 0]).nice();
 
-  filas.append('span').attr('class', 'pos').text(d => d.pos);
-  filas.append('span').attr('class', 'bandera').text(d => d.bandera);
-  filas.append('span').attr('class', 'equipo-nombre').text(d => d.nombre);
+  const svg = d3.select('#scatter-wrap')
+    .append('svg')
+    .attr('width', totalW)
+    .attr('height', totalH)
+    .append('g')
+    .attr('transform', `translate(${margin.left},${margin.top})`);
 
-  const barraWrap = filas.append('div').attr('class', 'barra-wrap');
-  barraWrap.append('div')
-    .attr('class', 'barra')
-    .style('width', '0%');
+  /* ── GRID ── */
+  svg.append('g').attr('class', 'grid')
+    .attr('transform', `translate(0,${H})`)
+    .call(d3.axisBottom(xScale).ticks(6).tickSize(-H).tickFormat(''));
 
-  filas.append('span').attr('class', 'pts').text(d => d.pts);
+  svg.append('g').attr('class', 'grid')
+    .call(d3.axisLeft(yScale).ticks(6).tickSize(-W).tickFormat(''));
 
-  // Animar barras con delay escalonado
-  setTimeout(() => {
-    cards.each(function(grupo) {
-      d3.select(this).selectAll('.barra')
-        .data(grupo.equipos)
-        .transition()
-        .duration(800)
-        .delay((d, i) => i * 120)
-        .style('width', d => `${(d.pts / MAX_PTS) * 100}%`);
+  /* ── EJES ── */
+  svg.append('g').attr('class', 'axis')
+    .attr('transform', `translate(0,${H})`)
+    .call(d3.axisBottom(xScale).ticks(6).tickFormat(d3.format('d')));
+
+  svg.append('g').attr('class', 'axis')
+    .call(d3.axisLeft(yScale).ticks(6).tickFormat(d3.format('d')));
+
+  /* ── ETIQUETAS DE EJES ── */
+  svg.append('text').attr('class', 'axis-label')
+    .attr('x', W / 2).attr('y', H + 48)
+    .attr('text-anchor', 'middle')
+    .text('Goles a favor →');
+
+  svg.append('text').attr('class', 'axis-label')
+    .attr('transform', 'rotate(-90)')
+    .attr('x', -(H / 2)).attr('y', -46)
+    .attr('text-anchor', 'middle')
+    .text('↑ Goles en contra');
+
+  /* ── LÍNEAS DE MEDIANA (referencia) ── */
+  const medGF = d3.median(allTeams, d => d.gf);
+  const medGC = d3.median(allTeams, d => d.gc);
+
+  svg.append('line')
+    .attr('x1', xScale(medGF)).attr('x2', xScale(medGF))
+    .attr('y1', 0).attr('y2', H)
+    .attr('stroke', '#2a2a5a').attr('stroke-dasharray', '6,4').attr('stroke-width', 1.5);
+
+  svg.append('line')
+    .attr('y1', yScale(medGC)).attr('y2', yScale(medGC))
+    .attr('x1', 0).attr('x2', W)
+    .attr('stroke', '#2a2a5a').attr('stroke-dasharray', '6,4').attr('stroke-width', 1.5);
+
+  /* ── ETIQUETAS DE CUADRANTES ── */
+  const ql = [
+    { x: xScale(medGF) + 8,  y: 14,         t: 'Ataca y encaja' },
+    { x: 4,                   y: 14,          t: 'Encaja sin anotar' },
+    { x: xScale(medGF) + 8,  y: H - 6,       t: 'Ataca y defiende' },
+    { x: 4,                   y: H - 6,       t: 'Sin goles, sin riesgo' },
+  ];
+  svg.selectAll('.quadrant-label').data(ql).join('text')
+    .attr('class', 'quadrant-label')
+    .attr('x', d => d.x).attr('y', d => d.y)
+    .text(d => d.t);
+
+  /* ── CÍRCULOS con Force Layout ── */
+  // Clonar datos para que force pueda mutar x/y
+  const nodes = allTeams.map(d => ({
+    ...d,
+    tx: xScale(d.gf),   // target X
+    ty: yScale(d.gc),   // target Y
+  }));
+
+  const circles = svg.selectAll('.team-circle')
+    .data(nodes)
+    .join('circle')
+    .attr('class', 'team-circle')
+    .attr('r', d => 6 + d.pts * 2)
+    .attr('fill', d => GROUP_COLORS[d.grupo])
+    .attr('stroke', '#0d0d1a')
+    .attr('stroke-width', 1.5)
+    .attr('opacity', 0)
+    .on('mouseover', function(event, d) {
+      d3.select(this)
+        .raise()
+        .transition().duration(120)
+        .attr('r', d => 6 + d.pts * 2 + 4)
+        .attr('stroke', '#fff');
+      showTip(event, d);
+    })
+    .on('mousemove', moveTip)
+    .on('mouseout', function(event, d) {
+      d3.select(this)
+        .transition().duration(120)
+        .attr('r', d => 6 + d.pts * 2)
+        .attr('stroke', '#0d0d1a');
+      hideTip();
     });
-  }, 100);
-}
 
-function renderGoleadores(goleadores) {
-  const maxGoles = d3.max(goleadores, d => d.goles);
-  const container = d3.select('#scorers-list');
+  /* ── ETIQUETAS DE BANDERA ── */
+  const labels = svg.selectAll('.team-label')
+    .data(nodes)
+    .join('text')
+    .attr('class', 'team-label')
+    .attr('text-anchor', 'middle')
+    .attr('dominant-baseline', 'central')
+    .attr('font-size', '13px')
+    .attr('pointer-events', 'none')
+    .attr('opacity', 0)
+    .text(d => d.bandera);
 
-  const rows = container.selectAll('.scorer-row')
-    .data(goleadores)
-    .join('div')
-    .attr('class', 'scorer-row');
+  /* ── SIMULACIÓN DE FUERZAS ── */
+  simulation = d3.forceSimulation(nodes)
+    .force('x', d3.forceX(d => d.tx).strength(0.7))
+    .force('y', d3.forceY(d => d.ty).strength(0.7))
+    .force('collide', d3.forceCollide(d => 7 + d.pts * 2 + 2).strength(0.9))
+    .alphaDecay(0.03)
+    .on('tick', () => {
+      circles.attr('cx', d => Math.max(8, Math.min(W - 8, d.x)))
+             .attr('cy', d => Math.max(8, Math.min(H - 8, d.y)));
+      labels.attr('x', d => Math.max(8, Math.min(W - 8, d.x)))
+            .attr('y', d => Math.max(8, Math.min(H - 8, d.y)));
+    });
 
-  const info = rows.append('div').attr('class', 'scorer-info');
-  info.append('div').attr('class', 'scorer-nombre')
-    .html(d => `<span>${d.bandera}</span> ${d.nombre}`);
-  info.append('div').attr('class', 'scorer-seleccion').text(d => d.seleccion);
-
-  const barraWrap = rows.append('div').attr('class', 'scorer-barra-wrap');
-  barraWrap.append('div')
-    .attr('class', 'scorer-barra')
-    .style('width', '0%');
-
-  rows.append('div').attr('class', 'scorer-goles')
-    .text(d => `⚽ ${d.goles}`);
-
+  // Entrada animada
   setTimeout(() => {
-    d3.selectAll('.scorer-barra')
-      .data(goleadores)
-      .transition()
-      .duration(900)
-      .delay((d, i) => i * 80)
-      .style('width', d => `${(d.goles / maxGoles) * 100}%`);
-  }, 100);
-}
+    circles.transition().duration(600).delay((d, i) => i * 20).attr('opacity', 0.85);
+    labels.transition().duration(600).delay((d, i) => i * 20).attr('opacity', 1);
+  }, 200);
 
-// Cargar datos
-d3.json('data.json')
-  .then(data => {
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('grupos-view').style.display = 'grid';
-    document.getElementById('updated-label').textContent = `Actualizado: ${data.updated}`;
+  /* ── LEYENDA ── */
+  const legendDiv = d3.select('#legend');
+  const gruposUnicos = grupos.map(g => ({ id: g.id, nombre: g.nombre }));
 
-    renderGrupos(data.grupos);
-    renderGoleadores(data.goleadores);
-  })
-  .catch(err => {
-    document.getElementById('loading').textContent =
-      'Error cargando datos. Ejecuta fetch_data.py para generar data.json';
-    console.error(err);
+  legendDiv.selectAll('.legend-item')
+    .data(gruposUnicos)
+    .join('div')
+    .attr('class', 'legend-item')
+    .on('click', (event, d) => {
+      const btn = document.querySelector(`.filtro-btn[data-g="${d.id}"]`);
+      if (btn) btn.click();
+    })
+    .html(d => `<div class="legend-dot" style="background:${GROUP_COLORS[d.id]}"></div>${d.nombre}`);
+
+  /* ── FILTROS ── */
+  const filtrosDiv = document.getElementById('filtros');
+  gruposUnicos.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'filtro-btn';
+    btn.dataset.g = g.id;
+    btn.textContent = g.id;
+    btn.style.borderColor = GROUP_COLORS[g.id];
+    btn.onclick = () => filtrar(btn);
+    filtrosDiv.appendChild(btn);
   });
 
-// Cerrar tooltip al mover el ratón fuera
-document.addEventListener('mousemove', e => {
-  if (!e.target.closest('.equipo-fila')) hideTooltip();
+  // Guardar referencia para filtro
+  window._circles = circles;
+  window._labels  = labels;
+  window._nodes   = nodes;
+}
+
+function filtrar(btn) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.style.background = btn.dataset.g === 'todos' ? '' : GROUP_COLORS[btn.dataset.g] || '';
+  btn.style.color = btn.dataset.g === 'todos' ? '' : '#0d0d1a';
+  activeGroup = btn.dataset.g;
+
+  if (!window._circles) return;
+
+  window._circles.transition().duration(350)
+    .attr('opacity', d => activeGroup === 'todos' || d.grupo === activeGroup ? 0.85 : 0.08)
+    .attr('r', d => {
+      const base = 6 + d.pts * 2;
+      return activeGroup !== 'todos' && d.grupo === activeGroup ? base + 3 : base;
+    });
+
+  window._labels.transition().duration(350)
+    .attr('opacity', d => activeGroup === 'todos' || d.grupo === activeGroup ? 1 : 0.08);
+
+  // Reactivar fuerza para reagrupar
+  if (activeGroup !== 'todos') {
+    window._nodes.forEach(n => {
+      n.strength_x = n.grupo === activeGroup ? 1.5 : 0.3;
+    });
+    simulation.force('x', d3.forceX(d => d.tx).strength(d => d.grupo === activeGroup ? 1.2 : 0.3))
+              .force('y', d3.forceY(d => d.ty).strength(d => d.grupo === activeGroup ? 1.2 : 0.3))
+              .alpha(0.3).restart();
+  } else {
+    simulation.force('x', d3.forceX(d => d.tx).strength(0.7))
+              .force('y', d3.forceY(d => d.ty).strength(0.7))
+              .alpha(0.3).restart();
+  }
+}
+
+/* ── GOLEADORES ── */
+function buildScorers(goleadores) {
+  const margin = { top: 16, right: 72, bottom: 48, left: 172 };
+  const totalW = Math.min(window.innerWidth - 64, 720);
+  const W = totalW - margin.left - margin.right;
+  const H = goleadores.length * 44;
+
+  const svg = d3.select('#scorers-svg-wrap')
+    .append('svg')
+    .attr('width', totalW)
+    .attr('height', H + margin.top + margin.bottom)
+    .append('g')
+    .attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const maxG = d3.max(goleadores, d => d.goles);
+
+  const xScale = d3.scaleLinear().domain([0, maxG + 0.5]).range([0, W]);
+  const yScale = d3.scaleBand()
+    .domain(goleadores.map(d => d.nombre))
+    .range([0, H])
+    .padding(0.35);
+
+  /* ── GRID ── */
+  svg.append('g').attr('class', 'grid')
+    .attr('transform', `translate(0,${H})`)
+    .call(d3.axisBottom(xScale).ticks(maxG).tickSize(-H).tickFormat(''));
+
+  /* ── EJES ── */
+  svg.append('g').attr('class', 'axis')
+    .attr('transform', `translate(0,${H})`)
+    .call(d3.axisBottom(xScale).ticks(maxG).tickFormat(d3.format('d')));
+
+  svg.append('g').attr('class', 'axis')
+    .call(d3.axisLeft(yScale)
+      .tickFormat(nombre => {
+        const p = goleadores.find(d => d.nombre === nombre);
+        return `${p.bandera} ${nombre}`;
+      })
+    );
+
+  /* ── ETIQUETA EJE X ── */
+  svg.append('text').attr('class', 'axis-label')
+    .attr('x', W / 2).attr('y', H + 42)
+    .attr('text-anchor', 'middle')
+    .text('Goles marcados');
+
+  /* ── BARRAS ── */
+  const bars = svg.selectAll('.scorer-bar')
+    .data(goleadores)
+    .join('rect')
+    .attr('class', 'scorer-bar')
+    .attr('y', d => yScale(d.nombre))
+    .attr('height', yScale.bandwidth())
+    .attr('x', 0)
+    .attr('width', 0)
+    .attr('rx', 4)
+    .attr('fill', (d, i) => d3.interpolateWarm(i / goleadores.length))
+    .on('mouseover', function(event, d) {
+      d3.select(this).transition().duration(100).attr('fill', '#e8b84b');
+      tooltip.innerHTML = `
+        <div class="tt-title">${d.bandera} ${d.nombre}</div>
+        <div class="tt-grupo">${d.seleccion}</div>
+        <div class="tt-stat"><span>Goles</span><span>${d.goles}</span></div>
+        <div class="tt-stat"><span>Asistencias</span><span>${d.asistencias}</span></div>
+      `;
+      tooltip.classList.add('show');
+      moveTip(event);
+    })
+    .on('mousemove', moveTip)
+    .on('mouseout', function(event, d) {
+      const i = goleadores.indexOf(d);
+      d3.select(this).transition().duration(100)
+        .attr('fill', d3.interpolateWarm(i / goleadores.length));
+      hideTip();
+    });
+
+  bars.transition()
+    .duration(900)
+    .delay((d, i) => i * 90)
+    .attr('width', d => xScale(d.goles));
+
+  /* ── ETIQUETAS DE GOLES ── */
+  svg.selectAll('.goal-label')
+    .data(goleadores)
+    .join('text')
+    .attr('class', 'goal-label')
+    .attr('y', d => yScale(d.nombre) + yScale.bandwidth() / 2)
+    .attr('dy', '0.35em')
+    .attr('x', d => xScale(d.goles) + 6)
+    .attr('fill', '#aaa')
+    .attr('font-size', '12px')
+    .attr('opacity', 0)
+    .text(d => `⚽ ${d.goles}`)
+    .transition()
+    .duration(400)
+    .delay((d, i) => i * 90 + 600)
+    .attr('opacity', 1);
+}
+
+/* ── TAB SWITCH ── */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`view-${tab}`).classList.add('active');
+  document.getElementById('filtros').style.display = tab === 'scatter' ? 'flex' : 'none';
+}
+
+/* ── CARGA ── */
+d3.json('data.json').then(data => {
+  document.getElementById('updated-label').textContent = `Actualizado: ${data.updated} · ${data.competition}`;
+  buildScatter(data.grupos);
+  buildScorers(data.goleadores);
+}).catch(() => {
+  document.querySelector('main').innerHTML =
+    '<p style="color:#e15759;padding:40px">Error cargando datos. Ejecuta fetch_data.py y recarga.</p>';
 });
 </script>
 </body>
