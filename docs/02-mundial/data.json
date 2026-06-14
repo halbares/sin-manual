@@ -1,0 +1,138 @@
+{
+  "competition": "FIFA World Cup 2026",
+  "updated": "2026-06-13",
+  "grupos": [
+    {
+      "id": "A",
+      "nombre": "Grupo A",
+      "equipos": [
+        {"nombre": "México",       "bandera": "🇲🇽", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 1, "pts": 3},
+        {"nombre": "Corea del Sur","bandera": "🇰🇷", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 0, "gc": 0, "pts": 1},
+        {"nombre": "Sudáfrica",    "bandera": "🇿🇦", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 0, "gc": 0, "pts": 1},
+        {"nombre": "Chequia",      "bandera": "🇨🇿", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 2, "pts": 0}
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Grupo B",
+      "equipos": [
+        {"nombre": "Suiza",          "bandera": "🇨🇭", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 0, "pts": 3},
+        {"nombre": "Canadá",         "bandera": "🇨🇦", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 1, "gc": 1, "pts": 1},
+        {"nombre": "Bosnia-Herz.",   "bandera": "🇧🇦", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 1, "gc": 1, "pts": 1},
+        {"nombre": "Catar",          "bandera": "🇶🇦", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 2, "pts": 0}
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Grupo C",
+      "equipos": [
+        {"nombre": "Brasil",   "bandera": "🇧🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 0, "pts": 3},
+        {"nombre": "Marruecos","bandera": "🇲🇦", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 1, "gc": 0, "pts": 3},
+        {"nombre": "Escocia",  "bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 1, "pts": 0},
+        {"nombre": "Haití",    "bandera": "🇭🇹", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 3, "pts": 0}
+      ]
+    },
+    {
+      "id": "D",
+      "nombre": "Grupo D",
+      "equipos": [
+        {"nombre": "USA",       "bandera": "🇺🇸", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 0, "pts": 3},
+        {"nombre": "Turquía",   "bandera": "🇹🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 1, "pts": 3},
+        {"nombre": "Paraguay",  "bandera": "🇵🇾", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 2, "pts": 0},
+        {"nombre": "Australia", "bandera": "🇦🇺", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 2, "pts": 0}
+      ]
+    },
+    {
+      "id": "E",
+      "nombre": "Grupo E",
+      "equipos": [
+        {"nombre": "Alemania",        "bandera": "🇩🇪", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 4, "gc": 0, "pts": 3},
+        {"nombre": "Costa de Marfil", "bandera": "🇨🇮", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 1, "gc": 0, "pts": 3},
+        {"nombre": "Ecuador",         "bandera": "🇪🇨", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 1, "pts": 0},
+        {"nombre": "Curaçao",         "bandera": "🇨🇼", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 4, "pts": 0}
+      ]
+    },
+    {
+      "id": "F",
+      "nombre": "Grupo F",
+      "equipos": [
+        {"nombre": "Japón",          "bandera": "🇯🇵", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 1, "pts": 3},
+        {"nombre": "Países Bajos",   "bandera": "🇳🇱", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 1, "gc": 1, "pts": 1},
+        {"nombre": "Suecia",         "bandera": "🇸🇪", "j": 1, "g": 0, "e": 1, "p": 0, "gf": 1, "gc": 1, "pts": 1},
+        {"nombre": "Túnez",          "bandera": "🇹🇳", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 2, "pts": 0}
+      ]
+    },
+    {
+      "id": "G",
+      "nombre": "Grupo G",
+      "equipos": [
+        {"nombre": "Bélgica",      "bandera": "🇧🇪", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 1, "pts": 3},
+        {"nombre": "Irán",         "bandera": "🇮🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 1, "gc": 0, "pts": 3},
+        {"nombre": "Egipto",       "bandera": "🇪🇬", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 1, "pts": 0},
+        {"nombre": "Nueva Zelanda","bandera": "🇳🇿", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 3, "pts": 0}
+      ]
+    },
+    {
+      "id": "H",
+      "nombre": "Grupo H",
+      "equipos": [
+        {"nombre": "España",       "bandera": "🇪🇸", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 0, "pts": 3},
+        {"nombre": "Uruguay",      "bandera": "🇺🇾", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 0, "pts": 3},
+        {"nombre": "Arabia Saudí", "bandera": "🇸🇦", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 2, "pts": 0},
+        {"nombre": "Cabo Verde",   "bandera": "🇨🇻", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 3, "pts": 0}
+      ]
+    },
+    {
+      "id": "I",
+      "nombre": "Grupo I",
+      "equipos": [
+        {"nombre": "Francia", "bandera": "🇫🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 0, "pts": 3},
+        {"nombre": "Noruega", "bandera": "🇳🇴", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 1, "pts": 3},
+        {"nombre": "Senegal", "bandera": "🇸🇳", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 3, "pts": 0},
+        {"nombre": "Irak",    "bandera": "🇮🇶", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 2, "pts": 0}
+      ]
+    },
+    {
+      "id": "J",
+      "nombre": "Grupo J",
+      "equipos": [
+        {"nombre": "Argentina","bandera": "🇦🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 0, "pts": 3},
+        {"nombre": "Austria",  "bandera": "🇦🇹", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 1, "pts": 3},
+        {"nombre": "Argelia",  "bandera": "🇩🇿", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 2, "pts": 0},
+        {"nombre": "Jordania", "bandera": "🇯🇴", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 3, "pts": 0}
+      ]
+    },
+    {
+      "id": "K",
+      "nombre": "Grupo K",
+      "equipos": [
+        {"nombre": "Portugal",   "bandera": "🇵🇹", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 4, "gc": 0, "pts": 3},
+        {"nombre": "Colombia",   "bandera": "🇨🇴", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 0, "pts": 3},
+        {"nombre": "Uzbekistán", "bandera": "🇺🇿", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 2, "pts": 0},
+        {"nombre": "DR Congo",   "bandera": "🇨🇩", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 4, "pts": 0}
+      ]
+    },
+    {
+      "id": "L",
+      "nombre": "Grupo L",
+      "equipos": [
+        {"nombre": "Inglaterra","bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 3, "gc": 0, "pts": 3},
+        {"nombre": "Croacia",   "bandera": "🇭🇷", "j": 1, "g": 1, "e": 0, "p": 0, "gf": 2, "gc": 1, "pts": 3},
+        {"nombre": "Ghana",     "bandera": "🇬🇭", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 1, "gc": 2, "pts": 0},
+        {"nombre": "Panamá",    "bandera": "🇵🇦", "j": 1, "g": 0, "e": 0, "p": 1, "gf": 0, "gc": 3, "pts": 0}
+      ]
+    }
+  ],
+  "goleadores": [
+    {"nombre": "Erling Haaland",  "bandera": "🇳🇴", "seleccion": "Noruega",   "goles": 3, "asistencias": 1},
+    {"nombre": "Kylian Mbappé",   "bandera": "🇫🇷", "seleccion": "Francia",   "goles": 2, "asistencias": 0},
+    {"nombre": "Harry Kane",      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "seleccion": "Inglaterra", "goles": 2, "asistencias": 1},
+    {"nombre": "Cristiano Ronaldo","bandera": "🇵🇹","seleccion": "Portugal",  "goles": 2, "asistencias": 0},
+    {"nombre": "Lamine Yamal",    "bandera": "🇪🇸", "seleccion": "España",    "goles": 1, "asistencias": 2},
+    {"nombre": "Lionel Messi",    "bandera": "🇦🇷", "seleccion": "Argentina", "goles": 1, "asistencias": 2},
+    {"nombre": "Kai Havertz",     "bandera": "🇩🇪", "seleccion": "Alemania",  "goles": 2, "asistencias": 0},
+    {"nombre": "Vinicius Jr.",    "bandera": "🇧🇷", "seleccion": "Brasil",    "goles": 1, "asistencias": 1},
+    {"nombre": "Hirving Lozano",  "bandera": "🇲🇽", "seleccion": "México",    "goles": 1, "asistencias": 0},
+    {"nombre": "Ruben Dias",      "bandera": "🇵🇹", "seleccion": "Portugal",  "goles": 1, "asistencias": 0}
+  ]
+}

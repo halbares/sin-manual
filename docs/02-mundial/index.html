@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundial 2026 en datos — Sin Manual</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0d0d1a;
+      color: #e8e8f0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a3e, #0d0d1a);
+      border-bottom: 1px solid #2a2a5a;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f0f0ff;
+    }
+
+    .header-left p {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid #3a3a6a;
+      background: transparent;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #e8b84b;
+      color: #0d0d1a;
+      border-color: #e8b84b;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: #e8b84b;
+      color: #e8b84b;
+    }
+
+    main {
+      padding: 28px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ─── GRUPOS ─── */
+    #grupos-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grupo-card {
+      background: #12122a;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .grupo-card:hover {
+      border-color: #e8b84b44;
+      transform: translateY(-2px);
+    }
+
+    .grupo-titulo {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e8b84b;
+      margin-bottom: 12px;
+    }
+
+    .equipo-fila {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #1e1e3a;
+      position: relative;
+    }
+
+    .equipo-fila:last-child { border-bottom: none; }
+
+    .equipo-fila.clasificado .equipo-nombre {
+      color: #f0f0ff;
+    }
+
+    .equipo-fila.clasificado::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #e8b84b;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .pos {
+      font-size: 0.7rem;
+      color: #555;
+      width: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .bandera {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .equipo-nombre {
+      font-size: 0.82rem;
+      color: #ccc;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .barra-wrap {
+      width: 60px;
+      height: 6px;
+      background: #1e1e3a;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .barra {
+      height: 100%;
+      background: #e8b84b;
+      border-radius: 3px;
+      width: 0;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .equipo-fila.clasificado .barra { background: #f0c060; }
+    .equipo-fila:not(.clasificado) .barra { background: #555; }
+
+    .pts {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f0f0ff;
+      width: 16px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      background: #1e1e40;
+      border: 1px solid #3a3a7a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 100;
+      line-height: 1.7;
+      color: #ddd;
+    }
+
+    .tooltip.visible { opacity: 1; }
+
+    .tooltip strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #f0f0ff;
+      margin-bottom: 4px;
+    }
+
+    /* ─── GOLEADORES ─── */
+    #goleadores-view {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    #goleadores-view h2 {
+      font-size: 1rem;
+      color: #e8b84b;
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .scorer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scorer-info {
+      width: 180px;
+      flex-shrink: 0;
+      font-size: 0.82rem;
+    }
+
+    .scorer-nombre {
+      color: #f0f0ff;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scorer-seleccion {
+      font-size: 0.72rem;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    .scorer-barra-wrap {
+      flex: 1;
+      height: 8px;
+      background: #1e1e3a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .scorer-barra {
+      height: 100%;
+      background: linear-gradient(90deg, #e8b84b, #f0d080);
+      border-radius: 4px;
+      width: 0;
+    }
+
+    .scorer-goles {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e8b84b;
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px;
+      font-size: 0.75rem;
+      color: #444;
+    }
+
+    footer a {
+      color: #e8b84b;
+      text-decoration: none;
+    }
+
+    /* Loading */
+    #loading {
+      text-align: center;
+      padding: 60px;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 16px; }
+      .header-left h1 { font-size: 1.2rem; }
+      main { padding: 16px 12px; }
+      #grupos-view { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>⚽ Mundial 2026 en datos</h1>
+    <p id="updated-label">Cargando...</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-grupos" onclick="switchTab('grupos')">Grupos</button>
+    <button class="tab-btn" id="tab-goleadores" onclick="switchTab('goleadores')">Goleadores</button>
+  </div>
+</header>
+
+<main>
+  <div id="loading">Cargando datos del Mundial...</div>
+  <div id="grupos-view"></div>
+  <div id="goleadores-view">
+    <h2>Top goleadores</h2>
+    <div id="scorers-list"></div>
+  </div>
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<footer>
+  Datos de muestra · Actualiza ejecutando <code>fetch_data.py</code> ·
+  <a href="https://sinmanual.substack.com" target="_blank">Sin Manual</a> ·
+  <a href="https://github.com/halbares/sin-manual" target="_blank">GitHub</a>
+</footer>
+
+<script>
+const MAX_PTS = 9;
+const tooltip = document.getElementById('tooltip');
+
+function switchTab(tab) {
+  document.getElementById('tab-grupos').classList.toggle('active', tab === 'grupos');
+  document.getElementById('tab-goleadores').classList.toggle('active', tab === 'goleadores');
+  document.getElementById('grupos-view').style.display = tab === 'grupos' ? 'grid' : 'none';
+  document.getElementById('goleadores-view').style.display = tab === 'goleadores' ? 'block' : 'none';
+}
+
+function showTooltip(event, equipo) {
+  tooltip.innerHTML = `
+    <strong>${equipo.bandera} ${equipo.nombre}</strong>
+    PJ ${equipo.j} &nbsp;|&nbsp; G ${equipo.g} &nbsp;|&nbsp; E ${equipo.e} &nbsp;|&nbsp; P ${equipo.p}<br>
+    GF ${equipo.gf} &nbsp;|&nbsp; GC ${equipo.gc} &nbsp;|&nbsp; DG ${equipo.gf - equipo.gc > 0 ? '+' : ''}${equipo.gf - equipo.gc}
+  `;
+  tooltip.classList.add('visible');
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  const x = event.clientX + 14;
+  const y = event.clientY - 10;
+  tooltip.style.left = Math.min(x, window.innerWidth - 220) + 'px';
+  tooltip.style.top = y + 'px';
+}
+
+function hideTooltip() {
+  tooltip.classList.remove('visible');
+}
+
+function renderGrupos(grupos) {
+  const container = d3.select('#grupos-view');
+
+  const cards = container.selectAll('.grupo-card')
+    .data(grupos)
+    .join('div')
+    .attr('class', 'grupo-card');
+
+  cards.append('div')
+    .attr('class', 'grupo-titulo')
+    .text(d => d.nombre);
+
+  const filas = cards.selectAll('.equipo-fila')
+    .data(d => d.equipos.map((eq, i) => ({ ...eq, pos: i + 1 })))
+    .join('div')
+    .attr('class', (d, i) => `equipo-fila${i < 2 ? ' clasificado' : ''}`)
+    .on('mousemove', (event, d) => { showTooltip(event, d); moveTooltip(event); })
+    .on('mouseleave', hideTooltip);
+
+  filas.append('span').attr('class', 'pos').text(d => d.pos);
+  filas.append('span').attr('class', 'bandera').text(d => d.bandera);
+  filas.append('span').attr('class', 'equipo-nombre').text(d => d.nombre);
+
+  const barraWrap = filas.append('div').attr('class', 'barra-wrap');
+  barraWrap.append('div')
+    .attr('class', 'barra')
+    .style('width', '0%');
+
+  filas.append('span').attr('class', 'pts').text(d => d.pts);
+
+  // Animar barras con delay escalonado
+  setTimeout(() => {
+    cards.each(function(grupo) {
+      d3.select(this).selectAll('.barra')
+        .data(grupo.equipos)
+        .transition()
+        .duration(800)
+        .delay((d, i) => i * 120)
+        .style('width', d => `${(d.pts / MAX_PTS) * 100}%`);
+    });
+  }, 100);
+}
+
+function renderGoleadores(goleadores) {
+  const maxGoles = d3.max(goleadores, d => d.goles);
+  const container = d3.select('#scorers-list');
+
+  const rows = container.selectAll('.scorer-row')
+    .data(goleadores)
+    .join('div')
+    .attr('class', 'scorer-row');
+
+  const info = rows.append('div').attr('class', 'scorer-info');
+  info.append('div').attr('class', 'scorer-nombre')
+    .html(d => `<span>${d.bandera}</span> ${d.nombre}`);
+  info.append('div').attr('class', 'scorer-seleccion').text(d => d.seleccion);
+
+  const barraWrap = rows.append('div').attr('class', 'scorer-barra-wrap');
+  barraWrap.append('div')
+    .attr('class', 'scorer-barra')
+    .style('width', '0%');
+
+  rows.append('div').attr('class', 'scorer-goles')
+    .text(d => `⚽ ${d.goles}`);
+
+  setTimeout(() => {
+    d3.selectAll('.scorer-barra')
+      .data(goleadores)
+      .transition()
+      .duration(900)
+      .delay((d, i) => i * 80)
+      .style('width', d => `${(d.goles / maxGoles) * 100}%`);
+  }, 100);
+}
+
+// Cargar datos
+d3.json('data.json')
+  .then(data => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('grupos-view').style.display = 'grid';
+    document.getElementById('updated-label').textContent = `Actualizado: ${data.updated}`;
+
+    renderGrupos(data.grupos);
+    renderGoleadores(data.goleadores);
+  })
+  .catch(err => {
+    document.getElementById('loading').textContent =
+      'Error cargando datos. Ejecuta fetch_data.py para generar data.json';
+    console.error(err);
+  });
+
+// Cerrar tooltip al mover el ratón fuera
+document.addEventListener('mousemove', e => {
+  if (!e.target.closest('.equipo-fila')) hideTooltip();
+});
+</script>
+</body>
+</html>
